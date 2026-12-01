@@ -1,6 +1,11 @@
 import express from 'express';
-import mysqlRoutes from './mysql/routes/mysql.routes.js';
+import { handleTextUpload } from '../../../middleware/upload.js';
+import { postMysqlController } from '../controller/mysql.controller.js';
 
-export const mainRouter = express.Router();
+const mysqlRoutes = express.Router();
 
-mainRouter.use('/mysqli', mysqlRoutes);
+mysqlRoutes.post('/', handleTextUpload, postMysqlController);
+
+// mysqlRoutes.get('/', getMysqlController);
+
+export default mysqlRoutes;

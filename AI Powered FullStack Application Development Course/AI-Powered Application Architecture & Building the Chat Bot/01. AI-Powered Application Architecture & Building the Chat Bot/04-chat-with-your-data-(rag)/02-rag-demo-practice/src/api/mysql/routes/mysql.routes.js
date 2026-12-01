@@ -1,9 +1,54 @@
 import express from 'express';
+import { handleTextUpload } from '../../../middleware/upload.js';
+import { queryAssistantValidation } from '../../shared/validation/rag.validation.js';
+import {
+    getMysqlController,
+    postMysqlController,
+} from '../mysql.controller.js';
 
-const mysqlRoutes = express.Router();
+const router = express.Router();
 
-// mysqlRoutes.post('/', postMysqlController);
+/**
+* @route POST /api/mysql
+* @desc Upload a  .txt file, chunk, embed ,and store in  Mysql
+*/
 
-// mysqlRoutes.get('/', getMysqlController);
+router.post('/', handleTextUpload, postMysqlController);
 
-export default mysqlRoutes;
+/**
+* @route GET /api/mysql
+*  @desc Query the Mysql RAG assistant
+*/
+
+router.get('/', queryAssistantValidation, getMysqlController);
+
+export default router;
+
+
+
+
+
+
+
+
+
+
+
+
+// import { StatusCodes } from 'http-status-codes';
+// import { getUploadedText } from '../../../utils/ingest-text.js'
+import { postMysqlController } from './mysql.routes';
+
+// export const postMysqlController = async (req, res, next) => {
+//     try {
+//         const text = getUploadedText(req);
+//         console.log(text);
+
+//         res.status(StatusCodes.CREATED).json({
+//             success: true,
+//             message: 'Documents chunked, embeded, and stored in mysql',
+//         })
+//     } catch (error) {
+//         next(error);
+//     }
+// };
