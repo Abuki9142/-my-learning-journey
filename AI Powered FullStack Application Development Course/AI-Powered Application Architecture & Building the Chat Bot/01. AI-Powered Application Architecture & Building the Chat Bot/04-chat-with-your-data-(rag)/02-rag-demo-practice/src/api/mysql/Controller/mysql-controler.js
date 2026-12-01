@@ -1,40 +1,37 @@
 import { StatusCodes } from 'http-status-codes';
-//
+import { getUploadedText } from '../../../utils/ingest-text.js';
+
 import {
     ingestMysqlService,
     queryMysqlService,
-} from '../service/mysql.service.js';
-//
+} from '../service/mysql-service.js';
+
 export const postMysqlController = async (req, res, next) => {
     try {
-        const text = getUploadText(req);
-
-        //console.log(text);
+        const text = getUploadedText(req);
         const result = await ingestMysqlService(text);
 
         res.status(StatusCodes.CREATED).json({
-            succsss: true,
-            message: 'Documents chunked, embeddedd, and stored in Mysql ',
+            success: true,
+            message: 'Documents chunked, embedded, and stored in MySQL.',
             data: result,
         });
     } catch (error) {
         next(error);
     }
-
 };
-//
+
 export const getMysqlController = async (req, res, next) => {
     try {
         const { question } = req.query;
         const result = await queryMysqlService(question);
 
         res.status(StatusCodes.OK).json({
-            succsss: true,
-            message: 'Query answered successfuly.',
+            success: true,
+            message: 'Query answered successfully.',
             data: result,
         });
     } catch (error) {
         next(error);
     }
 };
-//

@@ -1,6 +1,6 @@
 import { query } from 'express-validator';
 import { validationErrorHandler } from '../../../middleware/validation-handler.js';
-import { validationErrorHandler } from './../../../middleware/validation-handler';
+
 
 
 export const queryAssistantValidation = [

@@ -1,11 +1,8 @@
 import express from 'express';
-import { handleTextUpload } from '../../../middleware/upload.js';
-import { postMysqlController } from '../controller/mysql.controller.js';
+import mysqlRoutes from './mysql/routes/mysql.routes.js';
+import chromaDbRoutes from './chroma-db/routes/chroma-db.routes.js';
 
-const mysqlRoutes = express.Router();
+export const mainRouter = express.Router();
 
-mysqlRoutes.post('/', handleTextUpload, postMysqlController);
-
-// mysqlRoutes.get('/', getMysqlController);
-
-export default mysqlRoutes;
+mainRouter.use('/mysql', mysqlRoutes);
+mainRouter.use('/chroma-db', chromaDbRoutes);

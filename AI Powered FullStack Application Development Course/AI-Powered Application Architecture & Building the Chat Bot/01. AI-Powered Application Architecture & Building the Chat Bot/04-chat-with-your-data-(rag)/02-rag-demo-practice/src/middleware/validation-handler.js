@@ -1,4 +1,4 @@
-import { validationResult } from 'expres-validator';
+import { validationResult } from 'express-validator';
 import { StatusCodes } from 'http-status-codes';
 
 

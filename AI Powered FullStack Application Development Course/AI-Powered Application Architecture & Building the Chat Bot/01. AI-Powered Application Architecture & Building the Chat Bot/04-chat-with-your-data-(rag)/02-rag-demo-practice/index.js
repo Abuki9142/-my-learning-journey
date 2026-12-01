@@ -5,7 +5,7 @@ import { mainRouter } from './src/api/routes.js';
 
 const app = express();
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3788;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
